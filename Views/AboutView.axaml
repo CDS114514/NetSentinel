@@ -1,0 +1,173 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             x:Class="NetSentinel.Views.AboutView">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,24,28,30" Spacing="16">
+            <StackPanel>
+                <TextBlock Classes="page-title" Text="关于" />
+                <TextBlock Classes="page-subtitle" Text="本地优先的授权网络主机发现工具" />
+            </StackPanel>
+
+            <Border Classes="hero">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="24">
+                    <Grid Width="112" Height="112" VerticalAlignment="Center">
+                        <Ellipse Width="112" Height="112" Stroke="#20566A" StrokeThickness="1" />
+                        <Image Source="avares://NetSentinel/Assets/netsentinel.png"
+                               Width="92"
+                               Height="92"
+                               Stretch="Uniform" />
+                    </Grid>
+                    <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="NetSentinel"
+                                       FontSize="27"
+                                       FontWeight="Bold"
+                                       Foreground="#F7FCFF"
+                                       VerticalAlignment="Center" />
+                            <Border Classes="pill"
+                                    Background="#1AFFFFFF"
+                                    VerticalAlignment="Center">
+                                <TextBlock x:Name="AboutVersionText"
+                                           Text="v1.0.0"
+                                           FontSize="11.5"
+                                           Foreground="#BFE7E4" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="网络主机存活扫描系统"
+                                   FontSize="16"
+                                   Foreground="#D2E8F1" />
+                        <TextBlock Text="一个用 C#、Avalonia 与 FluentAvaloniaUI 构建的轻量级主机发现工具。它把 ICMP、TCP 与 ARP 的结果汇总成清晰、可导出的探测报告，用于授权网络的主机资产梳理与连通性排查。"
+                                   Foreground="#B7CEDC"
+                                   FontSize="13"
+                                   LineHeight="21"
+                                   TextWrapping="Wrap"
+                                   HorizontalAlignment="Left"
+                                   MaxWidth="750" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Classes="card">
+                    <StackPanel Spacing="12">
+                        <StackPanel>
+                            <TextBlock Classes="card-title" Text="技术实现" />
+                            <TextBlock Classes="caption" Text="系统使用的核心组件" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel Spacing="10">
+                            <Grid ColumnDefinitions="92,*">
+                                <TextBlock Classes="caption" Text="开发语言" />
+                                <TextBlock Grid.Column="1" FontSize="13" Text="C# 13 / .NET 10" />
+                            </Grid>
+                            <Grid ColumnDefinitions="92,*">
+                                <TextBlock Classes="caption" Text="界面框架" />
+                                <TextBlock Grid.Column="1"
+                                           FontSize="13"
+                                           TextWrapping="Wrap"
+                                           Text="Avalonia 12 · FluentAvaloniaUI 3" />
+                            </Grid>
+                            <Grid ColumnDefinitions="92,*">
+                                <TextBlock Classes="caption" Text="探测能力" />
+                                <TextBlock Grid.Column="1"
+                                           FontSize="13"
+                                           TextWrapping="Wrap"
+                                           Text="ICMP Echo · TCP Connect · ARP" />
+                            </Grid>
+                            <Grid ColumnDefinitions="92,*">
+                                <TextBlock Classes="caption" Text="数据存储" />
+                                <TextBlock Grid.Column="1"
+                                           FontSize="13"
+                                           TextWrapping="Wrap"
+                                           Text="本地 JSON 设置与历史摘要" />
+                            </Grid>
+                            <Grid ColumnDefinitions="92,*">
+                                <TextBlock Classes="caption" Text="导出格式" />
+                                <TextBlock Grid.Column="1"
+                                           FontSize="13"
+                                           Text="CSV · HTML · JSON" />
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="14">
+                    <StackPanel>
+                        <TextBlock Classes="card-title" Text="它能做什么" />
+                        <TextBlock Classes="caption" Text="围绕“发现—解释—导出”组织的轻量工作流" Margin="0,3,0,0" />
+                    </StackPanel>
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+                        <Border Classes="card inner">
+                            <StackPanel Spacing="6">
+                                <ui:FASymbolIcon Symbol="Scan"
+                                                FontSize="19"
+                                                Foreground="{DynamicResource AccentBrush}" />
+                                <TextBlock Text="多路径探测"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Classes="caption"
+                                           TextWrapping="Wrap"
+                                           Text="组合 ARP、ICMP 与 TCP 端口探测，降低单一方法误判。" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Classes="card inner">
+                            <StackPanel Spacing="6">
+                                <ui:FASymbolIcon Symbol="Refresh"
+                                                FontSize="19"
+                                                Foreground="{DynamicResource AccentBrush}" />
+                                <TextBlock Text="实时进度"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Classes="caption"
+                                           TextWrapping="Wrap"
+                                           Text="主机结果逐条显示，支持随时停止并保留已完成部分。" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Classes="card inner">
+                            <StackPanel Spacing="6">
+                                <ui:FASymbolIcon Symbol="Save"
+                                                FontSize="19"
+                                                Foreground="{DynamicResource AccentBrush}" />
+                                <TextBlock Text="报告导出"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Classes="caption"
+                                           TextWrapping="Wrap"
+                                           Text="一键导出 CSV、独立 HTML 报告与结构化 JSON。" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="3" Classes="card inner">
+                            <StackPanel Spacing="6">
+                                <ui:FASymbolIcon Symbol="Document"
+                                                FontSize="19"
+                                                Foreground="{DynamicResource AccentBrush}" />
+                                <TextBlock Text="本地优先"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Classes="caption"
+                                           TextWrapping="Wrap"
+                                    Text="无网络服务依赖，扫描结果与设置只保存到本机。" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card inner">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="11">
+                    <ui:FASymbolIcon Symbol="Help"
+                                    FontSize="18"
+                                    Foreground="{DynamicResource WarningBrush}"
+                                    VerticalAlignment="Top"
+                                    Margin="0,2,0,0" />
+                    <StackPanel Grid.Column="1" Spacing="4">
+                        <TextBlock Text="合规使用声明" FontWeight="SemiBold" />
+                        <TextBlock Classes="caption"
+                                   TextWrapping="Wrap"
+                                   Text="本系统仅用于已获得明确授权的网络与主机的安全评估与测试。未经授权，不得对互联网真实目标、生产系统或他人设备开展扫描。工具本身不会掩盖扫描来源，使用者应对自己的行为负责。" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Classes="caption"
+                       HorizontalAlignment="Center"
+                       Text="NetSentinel v1.0.0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

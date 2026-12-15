@@ -1,0 +1,237 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:models="using:NetSentinel.Models"
+             x:Class="NetSentinel.Views.DashboardView">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,24,28,30" Spacing="18">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel>
+                    <TextBlock Classes="page-title" Text="安全概览" />
+                    <TextBlock Classes="page-subtitle" Text="快速了解本机网络，开启一次透明、可审计的主机存活探测。" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Button Classes="secondary" Click="OnRefreshClick">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <ui:FASymbolIcon Symbol="Refresh" FontSize="14" />
+                            <TextBlock Text="刷新" />
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="primary" Click="OnNewScanClick">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <ui:FASymbolIcon Symbol="Scan" FontSize="15" />
+                            <TextBlock Text="新建扫描" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <Border Classes="hero" ClipToBounds="True">
+                <Grid ColumnDefinitions="*,210" ColumnSpacing="20">
+                    <StackPanel Spacing="11" VerticalAlignment="Center">
+                        <Border Classes="pill" Background="#14FFFFFF" HorizontalAlignment="Left">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <Ellipse Width="6" Height="6" Fill="#5BE7D5" VerticalAlignment="Center" />
+                                <TextBlock Text="仅限授权网络 · 本地探测 · 零数据上传"
+                                           FontSize="11.5"
+                                           Foreground="#C3ECE7" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="看见网络中的每一台主机"
+                                   FontSize="29"
+                                   FontWeight="Bold"
+                                   Foreground="#F7FCFF"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="以 ICMP、TCP 与 ARP 多路径探测发现网络中的活跃主机，结合时延、TTL 指纹与开放端口，让每一次扫描都清晰可解释。"
+                                   Foreground="#BCD2DF"
+                                   FontSize="13.5"
+                                   LineHeight="22"
+                                   TextWrapping="Wrap"
+                                   HorizontalAlignment="Left"
+                                   MaxWidth="660" />
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,5,0,0">
+                            <Button Classes="primary" Click="OnNewScanClick" Content="开始一次授权扫描" />
+                            <Button Classes="hero-secondary" Click="OnScanLocalSubnetClick" Content="扫描本机网段" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Grid Grid.Column="1" Width="190" Height="190" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Ellipse Width="186" Height="186" Stroke="#20566A" StrokeThickness="1" Opacity="0.8" />
+                        <Ellipse Width="142" Height="142" Stroke="#2B7182" StrokeThickness="1" Opacity="0.7" />
+                        <Image Source="avares://NetSentinel/Assets/netsentinel.png"
+                               Width="150"
+                               Height="150"
+                               Stretch="Uniform" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <ui:FAInfoBar x:Name="NoticeBar"
+                          IsOpen="False"
+                          IsClosable="True"
+                          Severity="Warning" />
+
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+                <Border Classes="card compact">
+                    <StackPanel Spacing="3">
+                        <TextBlock Classes="caption" Text="本机 IPv4" />
+                        <TextBlock x:Name="LocalIpText" Classes="stat-number" FontSize="23" Text="—" />
+                        <TextBlock x:Name="LocalInterfaceText"
+                                   Classes="caption"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="正在读取网卡信息" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card compact" Grid.Column="1">
+                    <StackPanel Spacing="3">
+                        <TextBlock Classes="caption" Text="本地网段" />
+                        <TextBlock x:Name="LocalCidrText" Classes="stat-number" FontSize="23" Text="—" />
+                        <TextBlock Classes="caption" Text="可作为一次快速授权扫描的起点" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card compact" Grid.Column="2">
+                    <StackPanel Spacing="3">
+                        <TextBlock Classes="caption" Text="历史扫描" />
+                        <TextBlock x:Name="HistoryCountText" Classes="stat-number" FontSize="23" Text="0" />
+                        <TextBlock Classes="caption" Text="本机最多保留 40 条摘要记录" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card compact" Grid.Column="3">
+                    <StackPanel Spacing="3">
+                        <TextBlock Classes="caption" Text="最近发现" />
+                        <TextBlock x:Name="LastAliveText" Classes="stat-number" FontSize="23" Text="—" />
+                        <TextBlock x:Name="LastAliveSubText"
+                                   Classes="caption"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="尚无扫描记录" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="1.04*,0.96*" ColumnSpacing="14">
+                <Border Classes="card">
+                    <StackPanel>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Classes="card-title" Text="本机网络" />
+                                <TextBlock Classes="caption" Text="来自当前已启用的 IPv4 网卡" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Classes="ghost" Click="OnRefreshClick" Content="重新检测" VerticalAlignment="Top" />
+                        </Grid>
+                        <ItemsControl x:Name="InterfacesList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:LocalSubnet">
+                                    <Border Classes="card inner" Margin="0,0,0,8">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                            <Border Width="34"
+                                                    Height="34"
+                                                    CornerRadius="9"
+                                                    Background="{DynamicResource SurfaceBrush}"
+                                                    VerticalAlignment="Center">
+                                                <ui:FASymbolIcon Symbol="Globe"
+                                                                FontSize="16"
+                                                                Foreground="{DynamicResource AccentBrush}"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                                                <TextBlock Text="{Binding InterfaceName}"
+                                                           FontWeight="SemiBold"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding LocalAddress}" Classes="caption" />
+                                            </StackPanel>
+                                            <Border Grid.Column="2" Classes="chip" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Cidr}" Classes="caption mono" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel x:Name="InterfacesEmpty" IsVisible="False" Spacing="5" Margin="0,18,0,12">
+                            <TextBlock Text="未检测到可用的 IPv4 网卡"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock Classes="caption"
+                                       Text="你仍然可以在扫描任务页手动输入目标地址。"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                        <Border Classes="divider" Margin="0,8,0,12" />
+                        <Button Classes="secondary"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Click="OnScanLocalSubnetClick">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <ui:FASymbolIcon Symbol="Scan" FontSize="14" />
+                                <TextBlock Text="使用主网段发起扫描" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" Grid.Column="1">
+                    <StackPanel>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Classes="card-title" Text="最近扫描" />
+                                <TextBlock Classes="caption" Text="最近三次主机发现摘要" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Classes="ghost" Click="OnOpenHistoryClick" Content="查看全部" VerticalAlignment="Top" />
+                        </Grid>
+                        <ItemsControl x:Name="RecentList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:HistoryEntry">
+                                    <Border Classes="card inner" Margin="0,0,0,8">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                            <StackPanel Spacing="3">
+                                                <TextBlock Text="{Binding TargetSummary}"
+                                                           FontWeight="SemiBold"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Text="{Binding ShortDateDisplay}" Classes="caption" />
+                                                    <TextBlock Text="·" Classes="caption" />
+                                                    <TextBlock Text="{Binding ModeDisplay}" Classes="caption" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                                <TextBlock Text="{Binding AliveSummary}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SuccessBrush}"
+                                                           HorizontalAlignment="Right" />
+                                                <TextBlock Text="{Binding DurationDisplay}"
+                                                           Classes="caption"
+                                                           HorizontalAlignment="Right" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel x:Name="RecentEmpty" IsVisible="False" Spacing="8" Margin="0,30,0,26">
+                            <Border Width="52"
+                                    Height="52"
+                                    CornerRadius="26"
+                                    Background="{DynamicResource AccentSoftBrush}"
+                                    HorizontalAlignment="Center">
+                                <ui:FASymbolIcon Symbol="Clock"
+                                                FontSize="22"
+                                                Foreground="{DynamicResource AccentBrush}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="还没有扫描记录"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock Classes="caption"
+                                       Text="完成一次扫描后，记录会保存在本机。"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                        <Border Classes="divider" Margin="0,8,0,12" />
+                        <TextBlock Classes="caption"
+                                   TextWrapping="Wrap"
+                                   Text="提示：记录中仅保存在线主机摘要，不包含离线主机清单；扫描过程中不会向任何远端服务器上传数据。" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

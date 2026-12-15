@@ -1,0 +1,271 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:models="using:NetSentinel.Models"
+             x:Class="NetSentinel.Views.HistoryView">
+    <Grid Margin="28,24,28,24" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel>
+                <TextBlock Classes="page-title" Text="历史记录" />
+                <TextBlock Classes="page-subtitle" Text="回看本机保存的扫描摘要；每条记录只包含在线主机详情。" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <StackPanel x:Name="ClearConfirmPanel"
+                            IsVisible="False"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center">
+                    <TextBlock Classes="muted"
+                               Text="确定清空全部历史？"
+                               VerticalAlignment="Center" />
+                    <Button Classes="danger" Content="清空" Click="OnConfirmClearClick" />
+                    <Button Classes="ghost" Content="取消" Click="OnCancelClearClick" />
+                </StackPanel>
+                <Button x:Name="ClearButton"
+                        Classes="secondary"
+                        Click="OnClearClick">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <ui:FASymbolIcon Symbol="Delete" FontSize="14" />
+                        <TextBlock Text="清空历史" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="secondary" Click="OnRefreshClick">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <ui:FASymbolIcon Symbol="Refresh" FontSize="14" />
+                        <TextBlock Text="刷新" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <ui:FAInfoBar x:Name="HistoryNoticeBar"
+                      Grid.Row="1"
+                      IsOpen="False"
+                      IsClosable="True"
+                      Severity="Informational" />
+
+        <Grid Grid.Row="2" ColumnDefinitions="368,*" ColumnSpacing="16">
+            <Border Classes="card" Padding="0">
+                <Grid RowDefinitions="Auto,*">
+                    <Grid ColumnDefinitions="*,Auto" Margin="16,14,16,8">
+                        <StackPanel>
+                            <TextBlock Classes="card-title" Text="扫描记录" />
+                            <TextBlock Classes="caption" Text="按完成时间倒序保存" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <Border Grid.Column="1" Classes="chip" VerticalAlignment="Center">
+                            <TextBlock x:Name="HistoryCountText" Classes="caption" Text="0 条" />
+                        </Border>
+                    </Grid>
+                    <Grid Grid.Row="1">
+                        <ListBox x:Name="HistoryList"
+                                 Classes="history"
+                                 Margin="12,0,12,12"
+                                 Padding="0"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:HistoryEntry">
+                                    <Border Padding="12"
+                                            CornerRadius="10"
+                                            Background="{DynamicResource SurfaceAltBrush}"
+                                            BorderBrush="{DynamicResource CardBorderBrush}"
+                                            BorderThickness="1">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                            <Border Width="34"
+                                                    Height="34"
+                                                    CornerRadius="9"
+                                                    Background="{DynamicResource AccentSoftBrush}"
+                                                    VerticalAlignment="Top">
+                                                <ui:FASymbolIcon Symbol="Clock"
+                                                                FontSize="16"
+                                                                Foreground="{DynamicResource AccentBrush}"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Spacing="3">
+                                                <TextBlock Text="{Binding TargetSummary}"
+                                                           FontWeight="SemiBold"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                                    <TextBlock Text="{Binding ShortDateDisplay}" Classes="caption" />
+                                                    <TextBlock Text="·" Classes="caption" />
+                                                    <TextBlock Text="{Binding ModeDisplay}" Classes="caption" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" HorizontalAlignment="Right" Spacing="2">
+                                                <TextBlock Text="{Binding AliveSummary}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SuccessBrush}"
+                                                           HorizontalAlignment="Right" />
+                                                <TextBlock Text="{Binding DurationDisplay}"
+                                                           Classes="caption"
+                                                           HorizontalAlignment="Right" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <StackPanel x:Name="HistoryEmpty"
+                                    IsVisible="False"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Spacing="7">
+                            <Border Width="50"
+                                    Height="50"
+                                    CornerRadius="25"
+                                    Background="{DynamicResource AccentSoftBrush}"
+                                    HorizontalAlignment="Center">
+                                <ui:FASymbolIcon Symbol="Clock"
+                                                FontSize="21"
+                                                Foreground="{DynamicResource AccentBrush}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="还没有扫描记录"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock Classes="caption"
+                                       Text="完成一次扫描后，摘要会自动保存到这里。"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Classes="card" Padding="0" ClipToBounds="True">
+                <Grid>
+                    <Grid x:Name="DetailRoot" IsVisible="False" RowDefinitions="Auto,Auto,*" Margin="18,16,18,14">
+                        <StackPanel>
+                            <TextBlock Classes="caption" Text="扫描摘要" />
+                            <TextBlock x:Name="DetailTargetText"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       TextTrimming="CharacterEllipsis"
+                                       MaxHeight="58"
+                                       Margin="0,3,0,0" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                                <Border Classes="chip">
+                                    <TextBlock x:Name="DetailModeText" Classes="caption" />
+                                </Border>
+                                <Border Classes="chip">
+                                    <TextBlock x:Name="DetailStatusText" Classes="caption" />
+                                </Border>
+                                <Border Classes="chip">
+                                    <TextBlock x:Name="DetailDateText" Classes="caption" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="10" Margin="0,14,0,12">
+                            <Border Classes="card inner">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Classes="caption" Text="目标数" />
+                                    <TextBlock x:Name="DetailTotalText"
+                                               FontSize="19"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Classes="card inner">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Classes="caption" Text="在线" />
+                                    <TextBlock x:Name="DetailAliveText"
+                                               FontSize="19"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource SuccessBrush}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Classes="card inner">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Classes="caption" Text="离线" />
+                                    <TextBlock x:Name="DetailOfflineText"
+                                               FontSize="19"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="3" Classes="card inner">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Classes="caption" Text="用时" />
+                                    <TextBlock x:Name="DetailDurationText"
+                                               FontSize="19"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="2" RowDefinitions="Auto,*">
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+                                <TextBlock Classes="section-title" Text="在线主机详情" />
+                                <TextBlock x:Name="DetailHostCountText"
+                                           Grid.Column="1"
+                                           Classes="caption"
+                                           VerticalAlignment="Center" />
+                            </Grid>
+                            <Grid Grid.Row="1">
+                                <DataGrid x:Name="HistoryHostsGrid"
+                                          x:DataType="models:HostResult"
+                                          AutoGenerateColumns="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="IP 地址"
+                                                            Binding="{Binding Address}"
+                                                            Width="128" />
+                                        <DataGridTextColumn Header="主机名"
+                                                            Binding="{Binding HostNameDisplay}"
+                                                            Width="*" />
+                                        <DataGridTextColumn Header="MAC"
+                                                            Binding="{Binding MacDisplay}"
+                                                            Width="142" />
+                                        <DataGridTextColumn Header="时延"
+                                                            Binding="{Binding LatencyDisplay}"
+                                                            Width="76" />
+                                        <DataGridTextColumn Header="开放端口"
+                                                            Binding="{Binding OpenPortsDisplay}"
+                                                            Width="152" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <StackPanel x:Name="AliveHostsEmpty"
+                                            IsVisible="False"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Spacing="6">
+                                    <TextBlock Text="本次扫描没有发现在线主机"
+                                               FontWeight="SemiBold"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Classes="caption"
+                                               Text="可以检查目标网段或探测方式后再次尝试。"
+                                               HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+
+                    <StackPanel x:Name="DetailEmpty"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="9">
+                        <Border Width="58"
+                                Height="58"
+                                CornerRadius="29"
+                                Background="{DynamicResource AccentSoftBrush}"
+                                HorizontalAlignment="Center">
+                            <ui:FASymbolIcon Symbol="Document"
+                                            FontSize="24"
+                                            Foreground="{DynamicResource AccentBrush}"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="选择一条扫描记录"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" />
+                        <TextBlock Classes="caption"
+                                   Text="左侧列表中的记录会在这里展开。"
+                                   HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

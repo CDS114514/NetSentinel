@@ -1,0 +1,96 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:FluentAvalonia.UI.Controls"
+        x:Class="NetSentinel.MainWindow"
+        Title="NetSentinel · 网络主机存活扫描系统"
+        Icon="/Assets/netsentinel.ico"
+        Width="1320"
+        Height="820"
+        MinWidth="1080"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}">
+    <ui:FANavigationView x:Name="Nav"
+                         OpenPaneLength="244"
+                         CompactPaneLength="56"
+                         PaneDisplayMode="Left"
+                         IsPaneOpen="True"
+                         IsPaneToggleButtonVisible="False"
+                         IsBackButtonVisible="False"
+                         IsSettingsVisible="False"
+                         AlwaysShowHeader="False">
+        <ui:FANavigationView.PaneHeader>
+            <Border Margin="8,12,8,8"
+                    Padding="6,2,6,10"
+                    BorderBrush="{DynamicResource DividerBrush}"
+                    BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Image Source="avares://NetSentinel/Assets/netsentinel.png"
+                           Width="38"
+                           Height="38"
+                           Stretch="Uniform" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="NetSentinel"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="网络主机存活扫描"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </ui:FANavigationView.PaneHeader>
+        <ui:FANavigationView.MenuItems>
+            <ui:FANavigationViewItem x:Name="NavDashboard"
+                                     Content="概览"
+                                     Tag="dashboard"
+                                     IconSource="Home" />
+            <ui:FANavigationViewItem x:Name="NavScan"
+                                     Content="扫描任务"
+                                     Tag="scan"
+                                     IconSource="Scan" />
+            <ui:FANavigationViewItem x:Name="NavHistory"
+                                     Content="历史记录"
+                                     Tag="history"
+                                     IconSource="Clock" />
+        </ui:FANavigationView.MenuItems>
+        <ui:FANavigationView.FooterMenuItems>
+            <ui:FANavigationViewItem x:Name="NavSettings"
+                                     Content="设置"
+                                     Tag="settings"
+                                     IconSource="Settings" />
+            <ui:FANavigationViewItem x:Name="NavAbout"
+                                     Content="关于"
+                                     Tag="about"
+                                     IconSource="Help" />
+        </ui:FANavigationView.FooterMenuItems>
+        <ui:FANavigationView.PaneFooter>
+            <Border Margin="8,8,8,12"
+                    Padding="11,9"
+                    CornerRadius="10"
+                    Background="{DynamicResource SurfaceAltBrush}"
+                    BorderBrush="{DynamicResource CardBorderBrush}"
+                    BorderThickness="1">
+                <StackPanel Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Ellipse Width="6"
+                                 Height="6"
+                                 Fill="{DynamicResource SuccessBrush}"
+                                 VerticalAlignment="Center" />
+                        <TextBlock Text="授权网络专用"
+                                   FontSize="12"
+                                   FontWeight="Medium"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <TextBlock Text="v1.0.0"
+                               FontSize="11"
+                               Foreground="{DynamicResource TextMutedBrush}" />
+                </StackPanel>
+            </Border>
+        </ui:FANavigationView.PaneFooter>
+        <ContentControl x:Name="PageHost"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
+    </ui:FANavigationView>
+</Window>

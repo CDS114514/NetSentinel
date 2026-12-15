@@ -1,0 +1,109 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sty="using:FluentAvalonia.Styling"
+             xmlns:converters="using:NetSentinel.Converters"
+             x:Class="NetSentinel.App"
+             RequestedThemeVariant="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#071322" />
+                    <SolidColorBrush x:Key="SurfaceBrush" Color="#0D1D2E" />
+                    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#102436" />
+                    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#153049" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#1D3348" />
+                    <SolidColorBrush x:Key="DividerBrush" Color="#1A2D41" />
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F1F6FB" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A5B6C7" />
+                    <SolidColorBrush x:Key="TextMutedBrush" Color="#7D91A6" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="#2DD4BF" />
+                    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#03171B" />
+                    <SolidColorBrush x:Key="AccentSoftBrush" Color="#123A3A" />
+                    <SolidColorBrush x:Key="AccentHoverBrush" Color="#5BE7D5" />
+                    <SolidColorBrush x:Key="SuccessBrush" Color="#34D399" />
+                    <SolidColorBrush x:Key="DangerBrush" Color="#FB7185" />
+                    <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24" />
+                    <SolidColorBrush x:Key="InfoBrush" Color="#60A5FA" />
+                    <SolidColorBrush x:Key="ChipBackgroundBrush" Color="#132D43" />
+                    <SolidColorBrush x:Key="SecondaryButtonBackgroundBrush" Color="#112639" />
+                    <SolidColorBrush x:Key="SecondaryButtonBorderBrush" Color="#234058" />
+                    <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#08121F" />
+                    <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#08121F" />
+                    <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#071322" />
+                    <SolidColorBrush x:Key="ScrollBarBackground" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarBorderBrush" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarThumbFill" Color="#36546C" />
+                    <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#4A6C87" />
+                    <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#6188A7" />
+                    <SolidColorBrush x:Key="ScrollBarThumbBackground" Color="#36546C" />
+                    <SolidColorBrush x:Key="ScrollBarPanningThumbBackground" Color="#36546C" />
+                    <SolidColorBrush x:Key="ScrollBarTrackFill" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollViewerScrollBarSeparatorBackground" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollViewerScrollBarsSeparatorBackground" Color="#00000000" />
+                    <SolidColorBrush x:Key="DataGridScrollBarsSeparatorBackground" Color="#00000000" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F2F6FB" />
+                    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#F6F9FD" />
+                    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#EBF2FA" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#DCE6F0" />
+                    <SolidColorBrush x:Key="DividerBrush" Color="#E4ECF4" />
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#102132" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#4A6076" />
+                    <SolidColorBrush x:Key="TextMutedBrush" Color="#7B8DA0" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="#0C9B8A" />
+                    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="AccentSoftBrush" Color="#DCF3EF" />
+                    <SolidColorBrush x:Key="AccentHoverBrush" Color="#0AB5A1" />
+                    <SolidColorBrush x:Key="SuccessBrush" Color="#0C9A6B" />
+                    <SolidColorBrush x:Key="DangerBrush" Color="#D94A60" />
+                    <SolidColorBrush x:Key="WarningBrush" Color="#B77700" />
+                    <SolidColorBrush x:Key="InfoBrush" Color="#266FC2" />
+                    <SolidColorBrush x:Key="ChipBackgroundBrush" Color="#EDF3FA" />
+                    <SolidColorBrush x:Key="SecondaryButtonBackgroundBrush" Color="#F4F8FC" />
+                    <SolidColorBrush x:Key="SecondaryButtonBorderBrush" Color="#D5E1ED" />
+                    <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#F2F6FB" />
+                    <SolidColorBrush x:Key="ScrollBarBackground" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarBorderBrush" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarThumbFill" Color="#A9BBCB" />
+                    <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#8AA1B5" />
+                    <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#6A849C" />
+                    <SolidColorBrush x:Key="ScrollBarThumbBackground" Color="#A9BBCB" />
+                    <SolidColorBrush x:Key="ScrollBarPanningThumbBackground" Color="#A9BBCB" />
+                    <SolidColorBrush x:Key="ScrollBarTrackFill" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollViewerScrollBarSeparatorBackground" Color="#00000000" />
+                    <SolidColorBrush x:Key="ScrollViewerScrollBarsSeparatorBackground" Color="#00000000" />
+                    <SolidColorBrush x:Key="DataGridScrollBarsSeparatorBackground" Color="#00000000" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <LinearGradientBrush x:Key="HeroGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Offset="0" Color="#0B3447" />
+                <GradientStop Offset="0.58" Color="#091D31" />
+                <GradientStop Offset="1" Color="#071320" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="BrandGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Offset="0" Color="#5BE7D5" />
+                <GradientStop Offset="1" Color="#2A9FD8" />
+            </LinearGradientBrush>
+
+            <converters:HostStatusToBrushConverter x:Key="HostStatusBrushConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <sty:FluentAvaloniaTheme PreferSystemTheme="False"
+                                 PreferUserAccentColor="False"
+                                 CustomAccentColor="#2DD4BF" />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+        <StyleInclude Source="avares://NetSentinel/Styles/AppStyles.axaml" />
+    </Application.Styles>
+</Application>

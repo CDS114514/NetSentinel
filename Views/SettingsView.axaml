@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             x:Class="NetSentinel.Views.SettingsView">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,24,28,30" Spacing="16">
+            <StackPanel>
+                <TextBlock Classes="page-title" Text="设置" />
+                <TextBlock Classes="page-subtitle" Text="调整外观主题，并查看本机数据保存位置。" />
+            </StackPanel>
+
+            <ui:FAInfoBar x:Name="SettingsInfoBar"
+                          IsOpen="False"
+                          IsClosable="True"
+                          Severity="Informational" />
+
+            <Border Classes="card">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="24">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="card-title" Text="外观主题" />
+                        <TextBlock Classes="caption"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="640"
+                                   HorizontalAlignment="Left"
+                                   Text="选择深色、浅色或跟随系统。NetSentinel 的配色会同步更新到扫描结果、卡片和图表区域。" />
+                    </StackPanel>
+                    <ComboBox x:Name="ThemeCombo"
+                              Grid.Column="1"
+                              Width="190"
+                              VerticalAlignment="Center">
+                        <ComboBoxItem Content="跟随系统" />
+                        <ComboBoxItem Content="浅色" />
+                        <ComboBoxItem Content="深色" />
+                    </ComboBox>
+                </Grid>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="card-title" Text="数据与存储" />
+                        <TextBlock Classes="caption" Text="设置与历史记录以 JSON 文件形式保存在本机；扫描过程不会上传数据。" />
+                    </StackPanel>
+                    <Border Classes="card inner">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <ui:FASymbolIcon Symbol="Folder"
+                                            FontSize="16"
+                                            Foreground="{DynamicResource AccentBrush}"
+                                            VerticalAlignment="Center" />
+                            <TextBlock x:Name="DataPathText"
+                                       Grid.Column="1"
+                                       Classes="mono"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                        <Button Classes="secondary" Click="OnOpenDataFolderClick">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <ui:FASymbolIcon Symbol="OpenFolder" FontSize="14" />
+                                <TextBlock Text="打开数据目录" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Classes="caption"
+                               TextWrapping="Wrap"
+                               Text="历史记录最多保留 40 条摘要；每条摘要只保存在线主机的详细结果，便于控制文件体积。" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card inner">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <ui:FASymbolIcon Symbol="Help"
+                                    FontSize="16"
+                                    Foreground="{DynamicResource SuccessBrush}"
+                                    VerticalAlignment="Top"
+                                    Margin="0,2,0,0" />
+                    <TextBlock Grid.Column="1"
+                               Classes="caption"
+                               TextWrapping="Wrap"
+                               Text="NetSentinel 是一款面向授权网络的轻量级主机存活扫描工具。它的探测行为仅包含 ICMP Echo、TCP Connect 与 ARP 查询，不包含漏洞利用、口令爆破或任何破坏性功能。" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
